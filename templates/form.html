@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Temperature Converter</title>
+</head>
+<body>
+
+    <h2>Temperature converter</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Enter temperature:</label>
+        <input type="number" name="temperature" required>
+
+        <br><br>
+
+        <label>Convert temperature:</label>
+        <select name="unit">
+            <option value="celsius">Celsius to Fahrenheit</option>
+            <option value="fahrenheit">Fahrenheit to Celsius</option>
+        </select>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <br>
+
+    {% if result %}
+        <h3>Result: {{ result }}</h3>
+    {% endif %}
+
+</body>
+</html>
